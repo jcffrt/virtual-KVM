@@ -957,3 +957,9 @@ Decisiones en el [ADR 0034](adr/0034-gadget-esp32-enlace-ligero.md) (renumerado:
 - **En producción (Zero .39):** hub de la rama con el enlace ligero; la placa (192.168.1.55) lleva `NODE_ID` = el del gadget de la Zero (`fa6b3eda…`), así que GAMER conserva el índice 1, la disposición y su helper de bordes. `rawkvm-agent-gadget` parado y desactivado (vuelta atrás: `systemctl enable --now rawkvm-agent-gadget` y quitar `NODE_ID` de la placa). Verificado: bordes, atajo, teclado, trackball, LED.
 - **Pendiente:** firmware y versión/señal de la placa en el widget (requiere ampliar `NodeInfo`, próximo cambio de protocolo); la imagen en el `.deb`; descubrimiento por mDNS en lugar de `HUB_ADDR`.
 
+
+## MacBook Pro migrado desde el Air (2026-12-11)
+
+- El usuario pasa a un MacBook Pro (Mac17,11, macOS 27.2.1) migrado con el Asistente desde el Air; hereda hostname, RawKVM 0.8.1 y el `node_id`. Dos fallos: el hub cerraba la sesión cada 16 s (dos equipos con el mismo nodo) y la extensión DriverKit de Karabiner figuraba «activated enabled» pero macOS no la cargaba (daemon: «driver extension not activated», `kIOReturnNotOpen`; sin entrada en el registro de E/S).
+- Arreglo: `uninstall.sh --purge --new-node` y `setup.sh` del repositorio (0.9.0, nodo nuevo, índice 4). Para Karabiner no bastan reiniciar ni `forceActivate`: `Karabiner-VirtualHIDDevice-Manager deactivate`, reinicio, `activate` y aprobar. Verificado por el usuario.
+- Pendiente: colocar el nodo nuevo en el lienzo; `--forget-node` del nodo del Air si se jubila; la frase de la clave SSH no está en el llavero del Mac nuevo. Candidato a mejora: que `setup.sh` detecte la extensión «activada pero sin driver» y haga el ciclo deactivate/activate.
