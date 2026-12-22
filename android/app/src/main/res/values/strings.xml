@@ -1,4 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">RawKVM Relay</string>
+
+    <!-- Notification -->
+    <string name="relay_channel_name">RawKVM Relay</string>
+    <string name="relay_action_stop">Detener</string>
+    <string name="relay_notif_waiting">Sin dongle USB</string>
+    <string name="relay_notif_bt_off">%1$s: Bluetooth no registrado</string>
+    <string name="relay_notif_waiting_pc">%1$s: esperando ordenador</string>
+    <string name="relay_notif_connected">%1$s: conectado a %2$s</string>
+
+    <!-- Problems, in Spanish, for the user -->
+    <string name="relay_problem_open">No se pudo abrir el dongle USB.</string>
+    <string name="relay_problem_merge">No se pudieron combinar los descriptores del dongle.</string>
+    <string name="relay_problem_register">Bluetooth no deja registrar el teléfono como ratón. Comprueba que está encendido y cierra otras apps de teclado o ratón Bluetooth.</string>
+
+    <!-- Activity -->
+    <string name="status_dongle">Dongle: %1$s (%2$d interfaces)</string>
+    <string name="status_dongle_none">Enchufa el dongle USB</string>
+    <string name="hint_no_usb">Si el ratón mueve el puntero de Android pero no aparece aquí, Android no permite a las apps leerlo.</string>
+    <string name="status_bluetooth_registered">Bluetooth: Registrado</string>
+    <string name="status_bluetooth_unregistered">Bluetooth: Sin registrar</string>
+    <string name="status_pc_none">PC: Ninguno vinculado</string>
+    <string name="status_pc_connected">PC: %1$s — conectado</string>
+    <string name="status_pc_disconnected">PC: %1$s — sin conexión</string>
+    <string name="status_rate">Ritmo: %1$d informes/s recibidos, %2$d enviados</string>
+    <string name="status_send_failures">Fallos de envío: %1$d</string>
+    <string name="repair_needed">El dongle ha cambiado. Quita este teléfono de los dispositivos Bluetooth del PC y vuelve a emparejarlo.</string>
+    <string name="action_visible_60s">Hacer visible 60 s</string>
+    <string name="pairing_visible">Visible: empareja desde el PC</string>
+    <string name="action_forget_pc">Olvidar PC</string>
+    <string name="forget_pc_title">Olvidar PC</string>
+    <string name="forget_pc_message">La app dejará de recordar este PC. Quita también el emparejamiento en los dos lados: el PC en los ajustes de Bluetooth del teléfono, y el teléfono en los del PC.</string>
+    <string name="forget_pc_open_settings">Abrir ajustes de Bluetooth</string>
+    <string name="forget_pc_confirm">Olvidar</string>
+    <string name="permission_needed">La app necesita el permiso de Bluetooth para poder registrarse como teclado y ratón y conectarse al PC. Sin él no puede funcionar.</string>
+    <string name="permission_open_settings">Abrir los ajustes de la app</string>
+    <string name="usb_choose_title">Elige el dongle USB</string>
 </resources>
