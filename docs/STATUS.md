@@ -963,3 +963,15 @@ Decisiones en el [ADR 0034](adr/0034-gadget-esp32-enlace-ligero.md) (renumerado:
 - El usuario pasa a un MacBook Pro (Mac17,11, macOS 27.2.1) migrado con el Asistente desde el Air; hereda hostname, RawKVM 0.8.1 y el `node_id`. Dos fallos: el hub cerraba la sesión cada 16 s (dos equipos con el mismo nodo) y la extensión DriverKit de Karabiner figuraba «activated enabled» pero macOS no la cargaba (daemon: «driver extension not activated», `kIOReturnNotOpen`; sin entrada en el registro de E/S).
 - Arreglo: `uninstall.sh --purge --new-node` y `setup.sh` del repositorio (0.9.0, nodo nuevo, índice 4). Para Karabiner no bastan reiniciar ni `forceActivate`: `Karabiner-VirtualHIDDevice-Manager deactivate`, reinicio, `activate` y aprobar. Verificado por el usuario.
 - Pendiente: colocar el nodo nuevo en el lienzo; `--forget-node` del nodo del Air si se jubila; la frase de la clave SSH no está en el llavero del Mac nuevo. Candidato a mejora: que `setup.sh` detecte la extensión «activada pero sin driver» y haga el ciclo deactivate/activate.
+
+## Relé Android: primera prueba en hardware (2026-12-23)
+
+Rama `android-bt-relay`, app 0.1.0 (`android/`), autónoma: dongle USB HID → teléfono → PC por Bluetooth. Plan: [android-relay-plan.md](android-relay-plan.md); decisiones: [ADR 0035](adr/0035-rele-android.md).
+
+- **Cómo se hizo:** el código es de Qwen4 35B local con OpenCode, en cuatro encargos y uno de correcciones. Claude escribió plan, esqueleto y tests, y revisó. La fusión de descriptores da byte a byte lo mismo que `bridge-core` en 18 casos. Fallos cazados en revisión: el búfer USB reencolado con 0 bytes, el receptor `NOT_EXPORTED` que no recibe los avisos de emparejamiento (error del encargo), el descriptor guardado equivocado y tres en el flujo de permisos.
+- **Probado con:** Galaxy **S22 Ultra** (SM-S908E, Android 15, One UI 7) sin root, no el S25; ELECOM Bitra (056e:0148, 3 interfaces) en un hub USB-C que a la vez carga el teléfono y da Ethernet; MacBook Pro.
+- **Funciona:** la app abre el dongle, registra el perfil HID, el Mac lo empareja y el puntero va bien según el usuario. Los botones de página previa y siguiente llegan al Mac como botones 3 y 4 (comprobado en los informes y en los eventos de macOS). Sigue funcionando varios minutos con la pantalla apagada.
+- **Ritmo medido en el Mac:** hasta 117 informes/s, separación mediana de 10 ms.
+- **Botones de página en macOS:** el sistema no los traduce por sí solo; depende de cada app, o de una utilidad como Mac Mouse Fix (instalada, sin ejecutar).
+- **Al emparejar**, la primera conexión llega antes que el aviso de emparejado, se rechaza y se rehace sola en 1 s.
+- **Sin probar:** el S25 Ultra; suspender y despertar el Mac; desenchufar y enchufar el dongle; horas seguidas en segundo plano.
