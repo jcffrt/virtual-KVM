@@ -3,7 +3,15 @@ package cc.olitec.rawkvm.relay.core
 import java.io.ByteArrayOutputStream
 
 /** One HID interface of the dongle. */
-class HidInterface(val id: Int, val descriptor: ByteArray)
+class HidInterface(val id: Int, val descriptor: ByteArray) {
+    /** True if the descriptor declares a global Report ID item. A truncated
+     * descriptor cannot be trusted to say, so it gives false. */
+    val usesReportIds: Boolean = try {
+        parseItems(descriptor).any { it.matches(TYPE_GLOBAL, GLOBAL_REPORT_ID) }
+    } catch (_: MergeException) {
+        false
+    }
+}
 
 class MergeException(val reason: Reason) : Exception("cannot merge report descriptors: ${reason.name}") {
     enum class Reason { Truncated, TooManyReports, Empty }
